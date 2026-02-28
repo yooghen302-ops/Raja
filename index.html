@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>To Our Beloved Lecturer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Playfair Display', serif;
+background:linear-gradient(to right,#fdfbfb,#ebedee);
+overflow-x:hidden;
+text-align:center;
+}
+
+/* PASSWORD */
+.password-screen{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.password-box{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+.password-box input{
+padding:10px;
+margin:10px;
+}
+.password-box button{
+padding:10px 20px;
+background:#8e44ad;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* INTRO SCREEN */
+.intro{
+display:none;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+font-weight:bold;
+}
+
+/* MAIN */
+.main-content{
+display:none;
+padding:60px 20px;
+}
+
+/* ENVELOPE */
+.envelope{
+position:relative;
+width:650px;
+max-width:95%;
+margin:auto;
+background:white;
+border-radius:10px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+cursor:pointer;
+overflow:hidden;
+}
+.flap{
+height:120px;
+background:#ddd;
+transform-origin:top;
+transition:1s;
+}
+.letter{
+padding:30px;
+opacity:0;
+transition:2s;
+}
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+.envelope.open .letter{
+opacity:1;
+}
+
+.profile-pic{
+width:200px;
+border-radius:50%;
+margin:20px 0;
+}
+
+.highlight{
+font-size:22px;
+color:#8e44ad;
+font-weight:bold;
+}
+
+.final-message{
+font-size:22px;
+margin-top:30px;
+font-weight:bold;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+color:red;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* PETALS */
+.petal{
+position:fixed;
+color:pink;
+animation:fall 10s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* SPARKLES */
+.sparkle{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* FIREWORKS */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+background:gold;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(10);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="password-screen" id="passwordScreen">
+<div class="password-box">
+<h2>Enter Password</h2>
+<input type="password" id="passwordInput">
+<br>
+<button onclick="checkPassword()">Open</button>
+<p id="errorMessage" style="color:red;"></p>
+</div>
+</div>
+
+<div class="intro" id="introText"></div>
+
+<div class="main-content" id="mainContent">
+
+<div class="envelope" onclick="openLetter()">
+<div class="flap"></div>
+
+<div class="letter">
+<h1>To The Greatest Lecturer We Ever Had</h1>
+
+<img src="raja.jpg" class="profile-pic">
+
+<p>
+One year has passed since you left the college.
+Yet your impact remains in every lesson we remember.
+</p>
+
+<p>
+For 22 remarkable years,
+you did more than teach —
+you inspired, guided, and transformed lives.
+</p>
+
+<p>
+Your clarity, your patience,
+your unwavering dedication to students —
+these are things we will never forget.
+</p>
+
+<p class="highlight">
+You are not just one of the best lecturers —
+you are THE BEST.
+</p>
+
+<p>
+You believed in us before we believed in ourselves.
+You shaped us into better doctors
+and better human beings.
+</p>
+
+<p class="final-message">
+We will always love, respect, and remember you —
+until the very end.
+</p>
+
+<h3>Forever Grateful,<br>Your Students ❤️</h3>
+
+</div>
+</div>
+
+</div>
+
+<script>
+function checkPassword(){
+var password=document.getElementById("passwordInput").value;
+if(password==="rajathebest"){
+document.getElementById("passwordScreen").style.display="none";
+startIntro();
+}else{
+document.getElementById("errorMessage").innerText="Incorrect password.";
+}
+}
+
+/* Cinematic Typing Intro */
+function startIntro(){
+var intro=document.getElementById("introText");
+intro.style.display="flex";
+var text="Some teachers teach...\nBut legends inspire forever.";
+var i=0;
+function type(){
+if(i<text.length){
+intro.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,50);
+}else{
+setTimeout(()=>{
+intro.style.display="none";
+showMain();
+},2000);
+}
+}
+type();
+}
+
+function showMain(){
+document.getElementById("mainContent").style.display="block";
+createSparkles();
+createHearts();
+createPetals();
+}
+
+/* Envelope */
+function openLetter(){
+var envelope=document.querySelector(".envelope");
+envelope.classList.toggle("open");
+launchFireworks();
+}
+
+/* Hearts */
+function createHearts(){
+setInterval(()=>{
+var heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.innerHTML="❤️";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},800);
+}
+
+/* Petals */
+function createPetals(){
+setInterval(()=>{
+var petal=document.createElement("div");
+petal.className="petal";
+petal.style.left=Math.random()*100+"vw";
+petal.innerHTML="🌸";
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),10000);
+},1200);
+}
+
+/* Sparkles */
+function createSparkles(){
+for(let i=0;i<40;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+}
+
+/* Fireworks */
+function launchFireworks(){
+for(let i=0;i<20;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+</script>
+
+</body>
+</html>
